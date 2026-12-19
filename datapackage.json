@@ -1,0 +1,301 @@
+{
+  "name": "us-new-home-sales",
+  "title": "US new home sales and median sales price, monthly since 1963 (US Census Bureau)",
+  "description": "Americans bought about 680,000 new homes in 2025, about half the 2005 peak of 1.3 million and only a fifth more than in 1963. The median new home cost about $390,000 in October 2026, down from a peak of $460,000 in October 2022. New single-family houses sold in the US and its four regions, with median and average sales prices, every month and year since 1963, from the Census Bureau and HUD's Survey of Construction.",
+  "keywords": [
+    "us new home sales",
+    "new home sales monthly",
+    "median new home price",
+    "us housing market data",
+    "census new residential sales",
+    "new houses sold by region",
+    "housing starts sales"
+  ],
+  "licenses": [
+    {
+      "name": "other-pd",
+      "title": "US federal government work, public domain in the US (17 U.S.C. 105). Credit: US Census Bureau and US Department of Housing and Urban Development, Survey of Construction.",
+      "path": "https://www.census.gov/about/policies/citation.html"
+    }
+  ],
+  "sources": [
+    {
+      "title": "US Census Bureau and US Department of Housing and Urban Development, New Residential Sales (Survey of Construction): houses sold (sold_cust.xlsx) and sales price (price_cust.xlsx)",
+      "path": "https://www.census.gov/construction/nrs/data/series.html"
+    }
+  ],
+  "upkeep": {
+    "mode": "living",
+    "refresh": "monthly",
+    "workflow": ".github/workflows/update.yml",
+    "maxLagDays": 75,
+    "gate": {
+      "key": "date",
+      "dateField": "date",
+      "minRows": 760,
+      "maxKeyLoss": 0,
+      "resources": {
+        "data/annual.csv": {
+          "key": "year",
+          "minRows": 63,
+          "maxKeyLoss": 0
+        }
+      }
+    }
+  },
+  "status": "monitored",
+  "resources": [
+    {
+      "path": "data/annual.csv",
+      "name": "annual",
+      "title": "US new homes sold and sales price per year",
+      "mediatype": "text/csv",
+      "format": "csv",
+      "encoding": "utf-8",
+      "schema": {
+        "primaryKey": [
+          "year"
+        ],
+        "fields": [
+          {
+            "name": "year",
+            "type": "year",
+            "description": "Year."
+          },
+          {
+            "name": "sold",
+            "type": "integer",
+            "description": "New single-family houses sold in the US, thousands (not seasonally adjusted).",
+            "constraints": {
+              "minimum": 0
+            }
+          },
+          {
+            "name": "sold_northeast",
+            "type": "integer",
+            "description": "Sold in the Northeast region, thousands. Blank where not available.",
+            "constraints": {
+              "minimum": 0
+            }
+          },
+          {
+            "name": "sold_midwest",
+            "type": "integer",
+            "description": "Sold in the Midwest region, thousands. Blank where not available.",
+            "constraints": {
+              "minimum": 0
+            }
+          },
+          {
+            "name": "sold_south",
+            "type": "integer",
+            "description": "Sold in the South region, thousands. Blank where not available.",
+            "constraints": {
+              "minimum": 0
+            }
+          },
+          {
+            "name": "sold_west",
+            "type": "integer",
+            "description": "Sold in the West region, thousands. Blank where not available.",
+            "constraints": {
+              "minimum": 0
+            }
+          },
+          {
+            "name": "median_price",
+            "type": "integer",
+            "description": "Median sales price, US dollars (current, including the land).",
+            "constraints": {
+              "minimum": 0
+            }
+          },
+          {
+            "name": "average_price",
+            "type": "integer",
+            "description": "Average sales price, US dollars (current, including the land).",
+            "constraints": {
+              "minimum": 0
+            }
+          }
+        ]
+      }
+    },
+    {
+      "path": "data/monthly.csv",
+      "name": "monthly",
+      "title": "US new homes sold and sales price per month",
+      "mediatype": "text/csv",
+      "format": "csv",
+      "encoding": "utf-8",
+      "schema": {
+        "primaryKey": [
+          "date"
+        ],
+        "fields": [
+          {
+            "name": "date",
+            "type": "yearmonth",
+            "description": "Month (YYYY-MM)."
+          },
+          {
+            "name": "sold",
+            "type": "integer",
+            "description": "New single-family houses sold in the US, thousands in the month (not seasonally adjusted).",
+            "constraints": {
+              "minimum": 0
+            }
+          },
+          {
+            "name": "sold_northeast",
+            "type": "integer",
+            "description": "Sold in the Northeast region, thousands in the month. Blank where not available.",
+            "constraints": {
+              "minimum": 0
+            }
+          },
+          {
+            "name": "sold_midwest",
+            "type": "integer",
+            "description": "Sold in the Midwest region, thousands in the month. Blank where not available.",
+            "constraints": {
+              "minimum": 0
+            }
+          },
+          {
+            "name": "sold_south",
+            "type": "integer",
+            "description": "Sold in the South region, thousands in the month. Blank where not available.",
+            "constraints": {
+              "minimum": 0
+            }
+          },
+          {
+            "name": "sold_west",
+            "type": "integer",
+            "description": "Sold in the West region, thousands in the month. Blank where not available.",
+            "constraints": {
+              "minimum": 0
+            }
+          },
+          {
+            "name": "sold_saar",
+            "type": "integer",
+            "description": "Sales at a seasonally adjusted annual rate, US, thousands.",
+            "constraints": {
+              "minimum": 0
+            }
+          },
+          {
+            "name": "sold_saar_northeast",
+            "type": "integer",
+            "description": "Seasonally adjusted annual rate, Northeast, thousands. Blank where not available or not published.",
+            "constraints": {
+              "minimum": 0
+            }
+          },
+          {
+            "name": "sold_saar_midwest",
+            "type": "integer",
+            "description": "Seasonally adjusted annual rate, Midwest, thousands. Blank where not available or not published.",
+            "constraints": {
+              "minimum": 0
+            }
+          },
+          {
+            "name": "sold_saar_south",
+            "type": "integer",
+            "description": "Seasonally adjusted annual rate, South, thousands. Blank where not available or not published.",
+            "constraints": {
+              "minimum": 0
+            }
+          },
+          {
+            "name": "sold_saar_west",
+            "type": "integer",
+            "description": "Seasonally adjusted annual rate, West, thousands. Blank where not available or not published.",
+            "constraints": {
+              "minimum": 0
+            }
+          },
+          {
+            "name": "median_price",
+            "type": "integer",
+            "description": "Median sales price, US dollars (current, including the land).",
+            "constraints": {
+              "minimum": 0
+            }
+          },
+          {
+            "name": "average_price",
+            "type": "integer",
+            "description": "Average sales price, US dollars (current, including the land).",
+            "constraints": {
+              "minimum": 0
+            }
+          }
+        ]
+      }
+    }
+  ],
+  "views": [
+    {
+      "name": "annual-sales",
+      "title": "Americans bought 680,000 new homes in 2025, about half as many as at the 2005 peak",
+      "description": "New single-family houses sold in the US per year, thousands.",
+      "resources": [
+        "annual"
+      ],
+      "specType": "vega-lite",
+      "spec": {
+        "width": "container",
+        "height": 320,
+        "transform": [
+          {
+            "calculate": "toNumber(datum.sold)",
+            "as": "s"
+          }
+        ],
+        "mark": {
+          "type": "bar",
+          "color": "#1d4ed8"
+        },
+        "encoding": {
+          "x": {
+            "field": "year",
+            "type": "ordinal",
+            "title": null,
+            "axis": {
+              "values": [
+                1965,
+                1975,
+                1985,
+                1995,
+                2005,
+                2015,
+                2025
+              ],
+              "labelAngle": 0
+            }
+          },
+          "y": {
+            "field": "s",
+            "type": "quantitative",
+            "title": "New homes sold (thousands)"
+          },
+          "tooltip": [
+            {
+              "field": "year",
+              "title": "Year"
+            },
+            {
+              "field": "s",
+              "title": "Sold (thousands)",
+              "format": ","
+            }
+          ]
+        }
+      }
+    }
+  ]
+}

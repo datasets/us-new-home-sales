@@ -1,0 +1,18 @@
+{
+  "retrieved": "2026-12-20",
+  "userAgent": "datahub-commons-refresh/1.0 (+https://github.com/datasets; hello@datahub.io)",
+  "files": [
+    {
+      "name": "sold_cust.xlsx",
+      "url": "https://www.census.gov/construction/nrs/xls/sold_cust.xlsx",
+      "bytes": 84702,
+      "sha256": "c2ae023d3a5679b1764674e1de15d394dfcba75d410e012b5055c696744feb02"
+    },
+    {
+      "name": "price_cust.xlsx",
+      "url": "https://www.census.gov/construction/nrs/xls/price_cust.xlsx",
+      "bytes": 36742,
+      "sha256": "bbe9ac8f77a56d62d2a25255a9b168f96df93269aec8962d58db9e07ba315c1e"
+    }
+  ]
+}
