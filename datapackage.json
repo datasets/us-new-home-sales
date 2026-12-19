@@ -30,15 +30,16 @@
     "workflow": ".github/workflows/update.yml",
     "maxLagDays": 75,
     "gate": {
-      "key": "date",
-      "dateField": "date",
-      "minRows": 760,
       "maxKeyLoss": 0,
       "resources": {
+        "data/monthly.csv": {
+          "key": "date",
+          "dateField": "date",
+          "minRows": 760
+        },
         "data/annual.csv": {
           "key": "year",
-          "minRows": 63,
-          "maxKeyLoss": 0
+          "minRows": 63
         }
       }
     }
