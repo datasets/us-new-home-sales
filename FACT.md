@@ -8,7 +8,7 @@ m=list(csv.DictReader(open('data/monthly.csv')))
 print({y:(a[y]['sold'],a[y]['median_price'],a[y]['sold_south'],a[y]['sold_northeast']) for y in (1963,2005,2011,2020,2022,2025)})
 print(min(a,key=lambda y:int(a[y]['sold'])), max(a,key=lambda y:int(a[y]['sold'])))
 print(max((int(x['median_price']),x['date']) for x in m if x['median_price']), m[-1]['date'], m[-1]['median_price'], m[-1]['sold_saar'])
-aug=[x for x in m if x['date']=='2026-08'][0]['median_price']; print(aug, [x['date'] for x in m if x['date']<'2026' and x['median_price'] and int(x['median_price'])<=int(aug)][-1])
+aug=[x for x in m if x['date']=='2026-08'][0]['median_price']; print(aug, [x['date'] for x in m if x['date']<'2026-08' and x['median_price'] and int(x['median_price'])<=int(aug)][-1])
 print(len(a), len(m))
 PY
 ```

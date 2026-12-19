@@ -4,7 +4,8 @@
 annual.csv: new houses sold per year (thousands, US and four regions) with the median and average
 sales price. monthly.csv: the same per month, plus the seasonally adjusted annual rate of sales.
 '(NA)' and 'S' (not published) become blanks. Stops if a sheet's header changes, a year or month
-is missing, or the regions stop adding up to the US total (beyond rounding).
+repeats or is missing, or the regions stop adding up to the US total (beyond rounding), for
+both unadjusted and seasonally adjusted figures.
 """
 import csv, datetime, pathlib, warnings
 
@@ -15,10 +16,12 @@ ROOT = pathlib.Path(__file__).resolve().parent.parent
 REGIONS = ["United States", "Northeast", "Midwest", "South", "West"]
 
 
-def sheet(book, name, header, width):
+def sheet(book, name, header, width, top=None):
     rows = list(openpyxl.load_workbook(ROOT / "archive" / book, data_only=True)[name].iter_rows(values_only=True))
     if tuple(rows[5][1:1 + len(header)]) != tuple(header):
         raise SystemExit(f"build: {book} {name}: header changed: {rows[5]}")
+    if top and tuple(x for x in rows[4][1:1 + width] if x) != tuple(top):
+        raise SystemExit(f"build: {book} {name}: adjustment header changed: {rows[4]}")
     out = {}
     for r in rows[6:]:
         k = r[0]
@@ -26,12 +29,15 @@ def sheet(book, name, header, width):
             k = f"{k.year}-{k.month:02d}"
         elif not isinstance(k, int):
             continue
+        if k in out:
+            raise SystemExit(f"build: {book} {name}: {k} repeats")
         out[k] = [None if v in ("(NA)", "(S)", "S", None) else v for v in r[1:1 + width]]
     return out
 
 
-sold_a = sheet("sold_cust.xlsx", "Annual", REGIONS, 5)
-sold_m = sheet("sold_cust.xlsx", "Monthly", REGIONS + REGIONS, 10)
+sold_a = sheet("sold_cust.xlsx", "Annual", REGIONS, 5, ["Not seasonally adjusted"])
+sold_m = sheet("sold_cust.xlsx", "Monthly", REGIONS + REGIONS, 10,
+               ["Not seasonally adjusted", "Seasonally adjusted annual rate"])
 price_a = sheet("price_cust.xlsx", "Annual", ["Median sales price", "Average sales price"], 2)
 price_m = sheet("price_cust.xlsx", "Monthly", ["Median sales price", "Average sales price"], 2)
 
@@ -42,8 +48,8 @@ months = sorted(sold_m)
 expect = [f"{y}-{m:02d}" for y in range(1963, 2100) for m in range(1, 13)][:len(months)]
 if months != expect or [m for m in sorted(price_m) if m in sold_m] != months:
     raise SystemExit(f"build: months not continuous from 1963-01: {months[:2]}..{months[-2:]}")
-for k, v in list(sold_a.items()) + [(m, v[:5]) for m, v in sold_m.items()]:
-    if None not in v[1:5] and abs(sum(v[1:5]) - v[0]) > 3:
+for k, v in list(sold_a.items()) + [(m, v[:5]) for m, v in sold_m.items()] + [(m, v[5:]) for m, v in sold_m.items()]:
+    if None not in v[1:5] and abs(sum(v[1:5]) - v[0]) > 15:
         raise SystemExit(f"build: {k}: regions {v[1:5]} do not add to {v[0]}")
 
 

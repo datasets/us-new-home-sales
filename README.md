@@ -1,4 +1,4 @@
-Americans bought about 680,000 new homes in 2025, about half the 2005 peak of 1.3 million and only a fifth more than in 1963. The median new home cost about $390,000 in October 2026, down from a peak of $460,000 in October 2022. This dataset gives new single-family houses sold in the US and its four regions, with median and average sales prices, every month and year since 1963, from the Census Bureau and HUD's Survey of Construction.
+About 680,000 new homes were sold in the US in 2025, about half the 2005 peak of 1.3 million and only a fifth more than in 1963. The median new home cost about $390,000 in October 2026, down from a peak of $460,000 in October 2022. This dataset gives new single-family houses sold in the US and its four regions, with median and average sales prices, every month and year since 1963, from the Census Bureau and HUD's Survey of Construction.
 
 Updated monthly, a few days after the Census Bureau's release late in the month (see Upkeep).
 
@@ -6,7 +6,7 @@ Updated monthly, a few days after the Census Bureau's release late in the month 
 
 - **Half the boom.** Sales peaked at 1,283,000 in 2005, collapsed to 306,000 in 2011, the lowest since the series began, and recovered to 822,000 in 2020. They were 678,000 in 2025.
 - **Prices have slipped since 2022.** The median price rose from $331,000 in 2020 to $435,000 in 2022 (annual medians) and was $417,000 in 2025. The monthly median fell to $389,000 in August 2026, the lowest since July 2021 (prices are in current dollars, not adjusted for inflation).
-- **The South builds the most.** Six in ten new homes sold in 2025 were in the South (412,000), up from about a third in 1963. The Northeast sold 33,000.
+- **Most sales are in the South.** Six in ten new homes sold in 2025 were in the South (412,000), up from about a third in 1963. The Northeast sold 33,000.
 
 ## Data
 
@@ -20,8 +20,8 @@ One row per month from January 1963 (766 rows to October 2026): `sold` and the r
 
 ## Caveats
 
-- **Single-family houses only**, built for sale, sold when the contract is signed or the deposit taken; prices include the land and are not adjusted for inflation.
-- **Recent months are revised.** The Census Bureau revises the last few months with each release; the refresh picks the revisions up.
+- **What counts.** Single-family houses (including townhouses) built for sale, counted when the contract is signed or the deposit taken, even if the sale later falls through; prices are the agreed price, include the land and are not adjusted for inflation.
+- **Recent months are revised.** The Census Bureau revises the previous three months with each release and the seasonally adjusted figures for about five years each spring; the refresh picks the revisions up.
 
 ## Source and licence
 
