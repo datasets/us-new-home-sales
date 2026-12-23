@@ -1,7 +1,7 @@
 {
   "name": "us-new-home-sales",
-  "title": "US new home sales and median sales price, monthly since 1963 (US Census Bureau)",
-  "description": "About 680,000 new homes were sold in the US in 2025, about half the 2005 peak of 1.3 million and only a fifth more than in 1963. The median new home cost about $390,000 in October 2026, down from a peak of $460,000 in October 2022. New single-family houses sold in the US and its four regions, with median and average sales prices, every month and year since 1963, from the Census Bureau and HUD's Survey of Construction.",
+  "title": "US New Home Sales and Prices by Month since 1963",
+  "description": "About 680,000 new homes were sold in the US in 2025, half the 2005 peak and only a fifth more than in 1963. New single-family houses sold in the US and its four regions, with median and average prices, by month and year.",
   "keywords": [
     "us new home sales",
     "new home sales monthly",
@@ -243,7 +243,7 @@
     {
       "name": "annual-sales",
       "title": "About 680,000 new homes were sold in the US in 2025, half as many as at the 2005 peak",
-      "description": "New single-family houses sold in the US per year, thousands.",
+      "description": "New single-family houses sold in the US each year, in thousands. The peak was 1.3 million in 2005.",
       "resources": [
         "annual"
       ],
@@ -259,7 +259,7 @@
         ],
         "mark": {
           "type": "bar",
-          "color": "#1d4ed8"
+          "color": "#111827"
         },
         "encoding": {
           "x": {
